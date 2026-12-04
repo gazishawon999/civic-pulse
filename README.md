@@ -1,16 +1,38 @@
-# 🎬 StudioSpace — Creative Workspace & Studio Booking Platform
+# 🌱 Civic Pulse — Community & Social-Service Events Platform
 
-**StudioSpace** is a modern peer-to-peer creative workspace and production studio-sharing platform designed for creators, photographers, filmmakers, podcasters, musicians, and other creative professionals.
+<p align="center">
+  <strong>A full-stack web platform for discovering, hosting, and joining local community and social-service events.</strong>
+</p>
 
-The platform allows studio owners to showcase and manage their creative spaces, while creators can explore available studios, view detailed information, and book suitable workspaces for their projects.
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-16.4-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/React-19.3-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/Express-4.22-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express 4" />
+  <img src="https://img.shields.io/badge/MongoDB-6.22-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/badge/DaisyUI-5.8-5A0EF8?style=for-the-badge&logo=daisyui&logoColor=white" alt="DaisyUI 5" />
+  <img src="https://img.shields.io/badge/Better_Auth-1.7-111827?style=for-the-badge" alt="Better Auth" />
+</p>
 
-Our goal is to make discovering and reserving creative spaces easier through a user-friendly interface, secure authentication, transparent pricing, and efficient booking management.
+**Civic Pulse** connects local organizers and volunteers in a single platform for social-service initiatives—including cleanup drives, tree plantations, food and clothes donations, blood donation camps, health camps, education sessions, and awareness programs.
 
-🌐 **Live Website:** [Add Your Deployed Client URL]
+Anyone can publicly browse, search, and filter upcoming events, while registered users can host and manage their own events, join or leave initiatives, and manage their profiles with full server-side authentication and ownership enforcement.
 
-🖥️ **Client Repository:** [Add Client GitHub URL]
+🌐 **Live Website:** [Add Your Deployed Client URL]  
+📦 **GitHub Repository:** [https://github.com/gazishawon999/civic-pulse](https://github.com/gazishawon999/civic-pulse)  
+📄 **Project Proposal:** [`docs/Civic-Pulse-project-proposal.pdf`](docs/Civic-Pulse-project-proposal.pdf)
 
-⚙️ **Server Repository:** [Add Server GitHub URL]
+---
+
+## 🎓 Academic Information
+
+| Field                 | Details                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| **Project Title**     | Civic Pulse — Community & Social-Service Events Platform                             |
+| **Course**            | Software Engineering Laboratory (`06133230`)                                         |
+| **University**        | Eastern University, Dhaka, Bangladesh                                                |
+| **Course Instructor** | Nishat Tasnim Shithy, Lecturer, Department of CSE                                    |
+| **Repository**        | [github.com/gazishawon999/civic-pulse](https://github.com/gazishawon999/civic-pulse) |
 
 ---
 
@@ -18,389 +40,296 @@ Our goal is to make discovering and reserving creative spaces easier through a u
 
 - [Project Overview](#-project-overview)
 - [Key Features](#-key-features)
-- [User Roles](#-user-roles)
+- [User Roles and Permission Matrix](#-user-roles-and-permission-matrix)
 - [Technology Stack](#-technology-stack)
-- [Project Architecture](#-project-architecture)
+- [System Architecture](#-system-architecture)
 - [Project Structure](#-project-structure)
 - [Installation and Setup](#-installation-and-setup)
 - [Environment Variables](#-environment-variables)
-- [API and Authentication](#-api-and-authentication)
-- [Booking Workflow](#-booking-workflow)
+- [Database Structure](#-database-structure)
 - [Security](#-security)
-- [Examiner Test Credentials](#-examiner-test-credentials)
+- [Examiner Test Credentials and Evaluation Guide](#-examiner-test-credentials-and-evaluation-guide)
 - [Team Members](#-team-members)
 - [Future Improvements](#-future-improvements)
 - [Acknowledgements](#-acknowledgements)
+- [License](#-license)
 
 ---
 
 ## 🎯 Project Overview
 
-StudioSpace is built to connect creative professionals with studio owners who have spaces available for photography, filmmaking, podcast recording, music production, workshops, and other creative activities.
+Community and social-service initiatives are often announced across scattered social media groups and informal channels, making it hard for volunteers to discover local drives or track what they have joined, and difficult for organizers to manage listings securely.
 
-Instead of searching for creative spaces through multiple platforms, users can explore available studios in one place.
+**Civic Pulse** solves this with a decoupled full-stack platform:
 
-Studio owners can publish their studio information, manage listings, and monitor booking requests. Creators can browse studio details, check pricing, and submit booking requests.
+- **Public Discovery:** Visitors can search by title or location, filter by event type, and sort upcoming events by date without an account.
+- **Identity-Aware Hosting:** Registered users can create, edit, and delete their own events with live form previews and strict server-side validation.
+- **Reliable Participation:** Volunteers can join or leave upcoming events with database-level duplicate-join protection and live participant counts.
 
-The application provides a complete workflow for studio discovery, listing management, authentication, and booking operations.
+### 🌍 Supported Event Types
 
-### 🎨 Available Studio Categories
-
-- 📸 Photo Studios
-- 🎥 Film Stages
-- 🎙️ Podcast Lounges
-- 🎵 Music Suites
-- 🎨 Art Workshops
-- 🏢 Other Creative Workspaces
+| Category             | Category          | Category       |
+| -------------------- | ----------------- | -------------- |
+| 🧹 Cleanup           | 🌳 Plantation     | 🎁 Donation    |
+| 🍲 Food Distribution | 🩸 Blood Donation | 🏥 Health Camp |
+| 📚 Education         | 📢 Awareness      | ✨ Others      |
 
 ---
 
 ## ✨ Key Features
 
-### 1. Modern and Responsive Interface
-
-- Clean, modern, and user-friendly design.
-- Responsive layout for desktop, tablet, and mobile devices.
-- Consistent navigation and reusable UI components.
-- Light and dark theme support.
-- Loading states, empty states, and custom error pages.
-
-### 2. User Authentication
-
-- User registration with name, email, photo, and password.
-- Email and password-based login.
-- Google social authentication.
-- Protected routes for authenticated users.
-- Persistent authentication state.
-- Secure session and API authentication handling.
-- Safe internal redirect handling after authentication.
-
-### 3. Studio Exploration
-
-- Browse available creative studios.
-- View studio title, category, location, hourly rate, and rating.
-- Explore detailed studio information.
-- Discover studios based on categories.
-- View studio amenities, host information, and other details.
-
-### 4. Studio Management
-
-Authenticated users can manage their own studio listings.
-
-- Add new studio listings.
-- Upload studio images.
-- Provide studio descriptions and amenities.
-- Set hourly rates and security deposits.
-- Define maximum studio capacity.
-- Update existing studio information.
-- Delete studio listings with confirmation.
-
-### 5. Booking Management
-
-- Submit studio booking requests.
-- Calculate booking prices based on hourly rates and duration.
-- Maintain booking status.
-- View personal booking history.
-- Cancel eligible pending bookings.
-- Prevent overlapping confirmed bookings for the same studio.
-- Handle booking operations securely on the server.
-
-### 6. User Dashboard
-
-- View dashboard statistics.
-- Monitor studio listings.
-- Track booking activity.
-- View pending booking information.
-- Access relevant management features.
-
-### 7. User Experience
-
-- Toast notifications for success and error feedback.
-- Custom confirmation dialogs.
-- Branded loading states.
-- Helpful empty states.
-- Custom not-found page.
-- Consistent error handling.
+- **Modern & Responsive UI:** Built with Tailwind CSS 4 and DaisyUI 5, supporting custom light (`civic`) and dark (`civicdark`) themes persisted in `localStorage`, loading skeletons, contextual empty states, and a custom 404 page.
+- **Authentication & Session Management:** Email/password registration and login plus Google social login via **Better Auth**, persistent cookie-cached sessions, safe internal redirects (`safeRedirect`), and protected routes (`PrivateRoute`).
+- **Event Discovery:** Public upcoming events feed (`eventDate >= now`), 300 ms debounced search across title/location, exact filtering across all 9 event types, date sorting (`asc`/`desc`), and detailed event pages (`/events/[id]`).
+- **Event Management (CRUD):** Create events with a live preview (`EventForm`), manage personally hosted events in `/manage-events`, edit own listings (`/manage-events/[id]`), and delete events with SweetAlert2 confirmation (automatically removing related join records).
+- **Event Participation:** One-click join and leave actions, automatic blocking of past events, unique-index duplicate-join prevention (`409 Conflict`), live participant counts, and a personal `/joined-events` list.
+- **Profile & UX Feedback:** Update display name and profile photo URL on `/profile` (read-only email, initial-letter avatar fallback), instant `react-hot-toast` notifications, and SweetAlert2 confirmation dialogs.
 
 ---
 
-## 👥 User Roles
+## 👥 User Roles and Permission Matrix
 
-StudioSpace provides functionality for two primary types of users.
+Civic Pulse implements **Guest** and **Registered User** access, with **ownership-based authorization** for event management. A single registered account can act as both a volunteer and an event organizer.
 
-| Role                | Responsibilities                                                      |
-| ------------------- | --------------------------------------------------------------------- |
-| Studio Owner / Host | Add, update, and manage studio listings and monitor booking requests. |
-| Creator / Customer  | Explore studios, view studio details, and request bookings.           |
-
-A registered user can use the available platform features according to their authentication status and resource ownership.
+| Action / Capability           | Guest / Visitor | Registered User | Event Owner (`creatorEmail` match) |
+| ----------------------------- | :-------------: | :-------------: | :--------------------------------: |
+| Browse, search, filter & sort |       ✅        |       ✅        |                 ✅                 |
+| View event details            |       ✅        |       ✅        |                 ✅                 |
+| Register / Log in             |       ✅        |        —        |                 —                  |
+| Create new events             |       ❌        |       ✅        |                 ✅                 |
+| Join / Leave upcoming events  |       ❌        |       ✅        |                 ✅                 |
+| View joined & hosted events   |       ❌        |       ✅        |                 ✅                 |
+| Update own profile            |       ❌        |       ✅        |                 ✅                 |
+| Edit / Delete an event        |       ❌        |    Own only     |                 ✅                 |
 
 ---
 
 ## 🛠️ Technology Stack
 
-### Frontend
+### Frontend (`civic-pulse-client`)
 
-| Technology                        | Purpose                                 |
-| --------------------------------- | --------------------------------------- |
-| Next.js                           | React framework and application routing |
-| React                             | Building interactive user interfaces    |
-| TypeScript                        | Type-safe application development       |
-| Tailwind CSS                      | Utility-first styling                   |
-| shadcn/ui / Base UI               | Reusable interface components           |
-| Better Auth React Client          | Client-side authentication              |
-| React Toastify / Toast Components | User notifications                      |
+| Technology              | Version  | Purpose                                             |
+| ----------------------- | -------- | --------------------------------------------------- |
+| Next.js (App Router)    | 16.4.6   | Page routing, Better Auth route handler, builds     |
+| React & React DOM       | 19.3.0   | Component-based interactive UI                      |
+| JavaScript (ES Modules) | —        | Application codebase (no TypeScript)                |
+| Tailwind CSS            | 4.3.5    | Utility-first styling (`@tailwindcss/turbopack`)    |
+| DaisyUI                 | 5.8.2    | UI component classes and `civic`/`civicdark` themes |
+| Better Auth             | 1.7.29   | Email/password auth, Google OAuth, sessions & JWT   |
+| MongoDB Node Driver     | 6.22.0   | MongoDB adapter connection for Better Auth          |
+| react-hot-toast         | 2.6.1    | Non-blocking toast notifications                    |
+| SweetAlert2             | 11.26.26 | Confirmation modals for destructive actions         |
+| react-icons             | 5.7.0    | Font Awesome 6 (`fa6`) icon library                 |
 
-### Backend
+### Backend (`civic-pulse-server`)
 
-| Technology                  | Purpose                               |
-| --------------------------- | ------------------------------------- |
-| Node.js                     | JavaScript runtime                    |
-| Express.js                  | REST API development                  |
-| MongoDB                     | NoSQL database                        |
-| Better Auth                 | Authentication and session management |
-| JSON Web Token (JWT)        | API authentication                    |
-| Cookie-based Authentication | Secure session exchange               |
-| ImgBB                       | Studio image hosting                  |
+| Technology          | Version | Purpose                                              |
+| ------------------- | ------- | ---------------------------------------------------- |
+| Node.js             | LTS     | Runtime environment (`node --watch` in development)  |
+| Express.js          | 4.22.3  | REST API routing, JSON parsing, error handling       |
+| MongoDB Node Driver | 6.22.0  | Native NoSQL operations & index management (no ODM)  |
+| jose                | 5.10.0  | Remote JWKS retrieval and JWT signature verification |
+| cors                | 2.8.6   | Credential-aware, origin-restricted CORS             |
+| dotenv              | 16.6.1  | Environment variable configuration                   |
 
 ### Development Tools
 
-- Git and GitHub
-- Visual Studio Code
-- Postman
-- npm
-- OpenCode (AI-assisted development)
+- Git & GitHub (feature-branch workflow) · Visual Studio Code · npm · ESLint · OpenCode · Gemini · Vercel · Render
 
 ---
 
-## 🏗️ Project Architecture
+## 🏗️ System Architecture
 
-StudioSpace follows a separate client-server architecture.
+Civic Pulse uses a **two-application, three-tier architecture** inside a single Git repository. Both `civic-pulse-client` and `civic-pulse-server` are independent npm projects communicating via JSON REST APIs and asymmetric JWKS token verification.
 
 ```text
-                 ┌──────────────────────────┐
-                 │        User / Client     │
-                 └────────────┬─────────────┘
-                              │
-                              ▼
-                 ┌──────────────────────────┐
-                 │       Next.js Client     │
-                 │   React + TypeScript     │
-                 └────────────┬─────────────┘
-                              │
-                       HTTP Requests
-                              │
-                              ▼
-                 ┌──────────────────────────┐
-                 │      Express Server     │
-                 │       REST APIs         │
-                 └────────────┬─────────────┘
-                              │
-               ┌──────────────┼──────────────┐
-               ▼              ▼              ▼
-        ┌────────────┐ ┌────────────┐ ┌────────────┐
-        │ Better Auth│ │ JWT / CSRF │ │  ImgBB API │
-        │            │ │ Middleware │ │            │
-        └────────────┘ └────────────┘ └────────────┘
-               │              │
-               └──────┬───────┘
-                      ▼
-              ┌────────────────┐
-              │    MongoDB     │
-              │    Database    │
-              └────────────────┘
+                 ┌──────────────────────────────────┐
+                 │          User / Browser          │
+                 └────────────────┬─────────────────┘
+                                  │
+                                  ▼
+                 ┌──────────────────────────────────┐
+                 │     Next.js 16 Client App        │
+                 │   React 19 + Tailwind + DaisyUI  │
+                 │  ┌────────────────────────────┐  │
+                 │  │  Better Auth (/api/auth/*) │  │
+                 │  │   Sessions + JWT + JWKS    │  │
+                 │  └──────────────┬─────────────┘  │
+                 └────────┬────────┴───────┬────────┘
+                          │                │
+              Bearer JWT  │                │ Fetch Public JWKS
+            HTTP Requests │                │ (/api/auth/jwks)
+                          ▼                │
+                 ┌─────────────────────────┴────────┐
+                 │        Express 4 REST API        │
+                 │   CORS + jose verifyJWT + Routes │
+                 └────────────────┬─────────────────┘
+                                  │
+                                  ▼
+                 ┌──────────────────────────────────┐
+                 │             MongoDB              │
+                 │  events | joins | auth tables    │
+                 └──────────────────────────────────┘
 ```
 
-### Authentication Architecture
+### Authentication Flow
 
-The application uses Better Auth for user authentication and session management.
-
-After successful authentication, the client exchanges the Better Auth session with the Express server to establish an API JWT session.
-
-The Express server issues the JWT through an HTTPOnly cookie. Protected API requests are authenticated using this cookie.
-
-This architecture keeps sensitive authentication credentials away from browser-accessible JavaScript storage.
+1. **Session Creation:** Better Auth runs inside the Next.js app (`/api/auth/[...all]`) and manages user accounts, session cookies, and Google OAuth.
+2. **JWT Acquisition:** For protected API requests, `src/lib/api.js` fetches a signed JWT via `authClient.token()` and sends it in the `Authorization: Bearer <token>` header.
+3. **Asymmetric Verification:** Express middleware (`src/middleware/auth.js`) verifies the token using `jose` against `${CLIENT_URL}/api/auth/jwks` and attaches `{ id, email, name, image }` to `req.user`.
+4. **Database Execution:** Route handlers enforce ownership and participation strictly from `req.user.email`.
 
 ---
 
 ## 📂 Project Structure
 
-The project is maintained in two separate repositories.
-
-### Client Repository
-
 ```text
-studiospace-client/
+civic-pulse/
 │
-├── public/
+├── docs/
+│   └── Civic-Pulse-project-proposal.pdf
 │
-├── src/
-│   ├── app/
-│   │   ├── login/
-│   │   ├── register/
-│   │   ├── studios/
-│   │   ├── add-studio/
-│   │   ├── my-listings/
-│   │   ├── my-bookings/
-│   │   └── dashboard/
-│   │
-│   ├── components/
-│   │   ├── auth/
-│   │   ├── layout/
-│   │   ├── shared/
-│   │   └── ui/
-│   │
-│   ├── lib/
-│   ├── hooks/
-│   └── types/
+├── civic-pulse-client/                     # Independent Next.js 16 Frontend
+│   ├── public/
+│   │   ├── logo.svg
+│   │   └── gallery/                        # Community gallery images (g1.jpg - g8.jpg)
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── api/auth/[...all]/route.js  # Better Auth GET/POST handler
+│   │   │   ├── create-event/page.js        # Protected create event page
+│   │   │   ├── events/
+│   │   │   │   ├── page.js                 # Public searchable events list
+│   │   │   │   └── [id]/page.js            # Event details + join/leave
+│   │   │   ├── joined-events/page.js       # Protected joined events list
+│   │   │   ├── login/page.js               # Login page
+│   │   │   ├── manage-events/
+│   │   │   │   ├── page.js                 # Protected own events table
+│   │   │   │   └── [id]/page.js            # Protected edit event page
+│   │   │   ├── profile/page.js             # Protected profile update page
+│   │   │   ├── register/page.js            # Registration page
+│   │   │   ├── globals.css                 # Tailwind 4 + DaisyUI themes
+│   │   │   ├── layout.js                   # Root layout, navbar, footer, toaster
+│   │   │   ├── not-found.js                # Custom 404 page
+│   │   │   └── page.js                     # Landing page
+│   │   ├── components/                     # EventCard, EventForm, Hero, Navbar, Skeletons, etc.
+│   │   └── lib/                            # api.js, auth.js, auth-client.js, constants.js, validators.js
+│   ├── jsconfig.json
+│   ├── next.config.mjs
+│   └── package.json
 │
-├── .env.local.example
-├── package.json
+├── civic-pulse-server/                     # Independent Express 4 REST API
+│   ├── src/
+│   │   ├── middleware/
+│   │   │   └── auth.js                     # verifyJWT via remote JWKS
+│   │   ├── routes/
+│   │   │   ├── events.js                   # Event CRUD, search, filter, validation
+│   │   │   └── joins.js                    # Join/leave, status, joined list
+│   │   ├── db.js                           # MongoDB singleton + automatic index creation
+│   │   ├── index.js                        # Express app, CORS, routes, global error handler
+│   │   └── seed.js                         # Sample upcoming events seeder
+│   └── package.json
+│
 └── README.md
 ```
-
-### Server Repository
-
-```text
-studiospace-server/
-│
-├── src/
-│   ├── config/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── services/
-│   ├── utils/
-│   └── server.js
-│
-├── .env.example
-├── package.json
-└── README.md
-```
-
-_Note: The structure above represents the main architectural organization. Actual files and directories may vary depending on the current implementation._
 
 ---
 
 ## 🚀 Installation and Setup
 
-Follow the steps below to run StudioSpace locally.
-
 ### Prerequisites
 
-Make sure the following tools are installed:
+- **Node.js** (modern LTS recommended) & **npm**
+- **Git**
+- **MongoDB** (MongoDB Atlas cluster or local MongoDB instance)
+- **Google OAuth Credentials** _(optional — required only for Google Sign-In)_
 
-- Node.js (LTS recommended)
-- npm
-- Git
-- MongoDB Atlas account or a local MongoDB instance
-- Google OAuth credentials
-- ImgBB API key
-
-### Step 1: Clone the Repositories
-
-Clone the client and server repositories separately.
+### Step 1: Clone the Repository
 
 ```bash
-# Clone Client
-git clone YOUR_CLIENT_REPOSITORY_URL
-
-# Clone Server
-git clone YOUR_SERVER_REPOSITORY_URL
+git clone [https://github.com/gazishawon999/civic-pulse.git](https://github.com/gazishawon999/civic-pulse.git)
+cd civic-pulse
 ```
 
-### Step 2: Install Client Dependencies
+### Step 2: Install & Run the Client
 
 ```bash
-cd studiospace-client
-
+cd civic-pulse-client
 npm install
 ```
 
-### Step 3: Configure Client Environment
-
-Create a `.env.local` file in the client root directory.
-
-```env
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
-```
-
-### Step 4: Run the Client
+Create `civic-pulse-client/.env.local` (see [Environment Variables](#-environment-variables)), then run:
 
 ```bash
 npm run dev
 ```
 
-The frontend will be available at:
+Frontend runs at: `http://localhost:3000`
 
-```text
-http://localhost:3000
-```
+### Step 3: Install & Run the Server
 
-### Step 5: Install Server Dependencies
-
-Open another terminal and navigate to the server directory.
+Open a second terminal from the repository root:
 
 ```bash
-cd studiospace-server
-
+cd civic-pulse-server
 npm install
 ```
 
-### Step 6: Configure Server Environment
-
-Create a `.env` file in the server root directory and configure the required environment variables.
-
-See the [Environment Variables](#-environment-variables) section below.
-
-### Step 7: Run the Server
+Create `civic-pulse-server/.env` (see [Environment Variables](#-environment-variables)), then run:
 
 ```bash
 npm run dev
 ```
 
-The backend API will be available at:
+Backend API runs at: `http://localhost:5000` (health check: `GET /` → `{ "ok": true, "name": "Civic Pulse API" }`).
 
-```text
-http://localhost:5000
+### Step 4: Seed Sample Events (Optional)
+
+```bash
+cd civic-pulse-server
+npm run seed
 ```
 
-**Important:** Both the frontend and backend must be running simultaneously for the complete application to work.
+> **Note:** `npm run seed` inserts 8 upcoming sample events using `insertMany` without clearing existing records; run it once to avoid duplicates.
+
+### Production Scripts
+
+| Application | Build Command   | Start Command |
+| ----------- | --------------- | ------------- |
+| Client      | `npm run build` | `npm start`   |
+| Server      | _None required_ | `npm start`   |
+
+> **Important:** Both the client and server must run concurrently so the Express API can fetch public signing keys from `${CLIENT_URL}/api/auth/jwks`.
 
 ---
 
 ## 🔐 Environment Variables
 
-Never commit real API keys, database credentials, OAuth secrets, JWT secrets, or other sensitive information to GitHub.
+Never commit `.env` or `.env.local` files to version control.
 
-### Client `.env.local`
-
-```env
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
-```
-
-### Server `.env`
+### Client (`civic-pulse-client/.env.local`)
 
 ```env
-# Server Configuration
-PORT=5000
-NODE_ENV=development
+# Express API Origin (do NOT append /api)
+NEXT_PUBLIC_API_URL=http://localhost:5000
 
-# Database Configuration
+# MongoDB Connection (used by Better Auth adapter)
 MONGODB_URI=your_mongodb_connection_string
-DB_NAME=studiospace
-
-# Client URL / CORS
-CLIENT_URL=http://localhost:3000
+MONGODB_DB=civic_pulse
 
 # Better Auth Configuration
-BETTER_AUTH_SECRET=your_better_auth_secret
-BETTER_AUTH_URL=http://localhost:5000
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=your_strong_better_auth_secret
 
-# Google OAuth
+# Google OAuth (optional — required for Google Sign-In)
 GOOGLE_CLIENT_ID=your_google_client_id
 GOOGLE_CLIENT_SECRET=your_google_client_secret
+```
+
+### Server (`civic-pulse-server/.env`)
+
+```env
+# Server Port (defaults to 5000)
+PORT=5000
 
 # Express JWT Configuration
 JWT_SECRET=your_strong_jwt_secret
@@ -409,177 +338,113 @@ JWT_AUDIENCE=studiospace-client
 
 # Image Upload
 IMGBB_API_KEY=your_imgbb_api_key
+
+# MongoDB Connection (must match client MONGODB_DB)
+MONGODB_URI=your_mongodb_connection_string
+DB_NAME=civic_pulse
+
+# Allowed Client Origin (used for CORS and JWKS endpoint)
+CLIENT_URL=http://localhost:3000
 ```
 
-**Important configuration notes:**
+**Configuration Notes:**
 
-- These are example variable names. Before running the application, compare them with the actual environment variable names referenced in the server configuration files.
-- `BETTER_AUTH_URL` must match the actual origin used by the Better Auth server.
-- Configure the Google OAuth authorized origins and callback URL according to the Better Auth configuration.
-- Use a strong, unique secret for each authentication system.
-- Keep the `.env` and `.env.local` files out of version control.
-- Never expose server-side secrets through `NEXT_PUBLIC_` variables.
+- `NEXT_PUBLIC_API_URL` must **not** include `/api`, as Express mounts routes directly at `/events` and `/joins`.
+- `MONGODB_DB` (client) and `DB_NAME` (server) must point to the exact same MongoDB database.
+- `CLIENT_URL` on the server must match the active client origin for both CORS and JWKS verification.
 
 ---
 
-## 🔌 API and Authentication
+## 🗄️ Database Structure
 
-The Express server provides REST API endpoints for authentication, studio management, bookings, and dashboard operations.
+Civic Pulse uses **MongoDB** with the native Node.js driver. Indexes are automatically created on server startup in `civic-pulse-server/src/db.js`.
 
-### Authentication Endpoints
+- **`events`**: Stores `title`, `description`, `eventType`, `thumbnail`, `location`, `eventDate`, `creatorEmail`, `creatorName`, `creatorImage`, `participants`, `createdAt`, and optional `updatedAt`.
+  - **Indexes:** `{ eventDate: 1 }`, `{ creatorEmail: 1 }`
+- **`joins`**: Stores `eventId`, `eventTitle`, `userEmail`, `userName`, `userImage`, and `joinedAt`.
+  - **Indexes:** Unique compound `{ eventId: 1, userEmail: 1 }` (prevents duplicate joins)
+- **Better Auth collections:** Managed automatically by the Better Auth MongoDB adapter in the same database.
 
-| Method      | Endpoint          | Description                                              |
-| ----------- | ----------------- | -------------------------------------------------------- |
-| POST        | `/api/auth/token` | Exchanges the Better Auth session for an API JWT cookie. |
-| GET         | `/api/auth/me`    | Returns the currently authenticated user.                |
-| Better Auth | `/api/auth/*`     | Handles Better Auth authentication routes.               |
-
-### Main API Modules
-
-The backend is organized into the following functional modules:
-
-- Authentication and session management
-- Studio listing management
-- Booking management
-- Dashboard statistics
-- Image upload handling
-- Request validation and security middleware
-
-For the complete and exact API route list, refer to the server repository's route definitions.
-
----
-
-## 📅 Booking Workflow
-
-The booking system follows a structured reservation workflow.
-
-1. A user explores available studios.
-2. The user selects a studio and views its details.
-3. The user chooses the booking date and duration.
-4. The system calculates the booking amount using the hourly rate and selected duration.
-5. The booking request is submitted with a `Pending` status.
-6. The relevant booking management process updates its status.
-7. Confirmed bookings are checked for overlapping time slots.
-
-### Booking Status
-
-| Status    | Description                               |
-| --------- | ----------------------------------------- |
-| Pending   | Booking request is awaiting confirmation. |
-| Confirmed | Booking has been confirmed.               |
-| Completed | Booking has been completed.               |
-| Cancelled | Booking has been cancelled.               |
-
-### Booking Conflict Prevention
-
-The server checks for overlapping confirmed bookings for the same studio and date.
-
-The overlap condition is:
-
-```js
-newStart < existingEnd && newEnd > existingStart;
+```text
+User (1) ──creates──▶ (N) Events            [matched by creatorEmail]
+User (1) ──joins────▶ (N) Joins ──▶ (1) Event   [linked by joins.eventId]
+Event (1) ─has──────▶ (N) Joins             [cascade-deleted with Event]
 ```
-
-This prevents conflicting confirmed reservations from being accepted.
-
-Transaction-dependent booking operations require a MongoDB deployment that supports transactions, such as a replica set or MongoDB Atlas configuration.
 
 ---
 
 ## 🛡️ Security
 
-Security is an important part of StudioSpace's architecture.
-
-The application includes the following security measures:
-
-- Better Auth-based authentication and session validation.
-- JWT-based authentication for protected Express API routes.
-- HTTPOnly cookies for API JWT storage.
-- CSRF protection using a double-submit cookie mechanism.
-- Origin validation for protected requests.
-- Credential-aware CORS configuration.
-- Server-side ownership verification for studio operations.
-- Protected routes for authenticated users.
-- Safe internal redirect validation.
-- Server-side handling of sensitive API keys.
-- Input validation and error handling.
-
-The backend is responsible for verifying user identity and resource ownership rather than trusting client-provided ownership information.
+- **Better Auth & Asymmetric JWKS:** Passwords and sessions are managed by Better Auth; Express verifies API Bearer JWTs against the Next.js public JWKS endpoint using `jose`.
+- **Server-Side Ownership Enforcement:** Event update and delete routes verify `event.creatorEmail === req.user.email` (`403 Forbidden` otherwise).
+- **Trusted Token Identity:** Creator and participant identities are extracted exclusively from verified JWT claims—never trusted from client request bodies.
+- **Database-Level Duplicate Prevention:** Enforced via the unique compound index on `(eventId, userEmail)`.
+- **Regex Injection Protection:** Search inputs are escaped before building MongoDB `$regex` queries.
+- **Origin-Restricted CORS & Safe Redirects:** CORS is restricted to `CLIENT_URL`, and post-login redirects only allow safe relative paths starting with `/`.
+- **Secret Isolation:** Only `NEXT_PUBLIC_API_URL` is exposed to the browser; all database and auth secrets remain server-side.
 
 ---
 
-## 🧪 Examiner Test Credentials
+## 🧪 Examiner Test Credentials and Evaluation Guide
 
-The following credentials can be used by the examiner to test the application.
+Use the following demo account to test authenticated features immediately:
 
-| Account      | Email          | Password          |
-| ------------ | -------------- | ----------------- |
-| Test User 01 | ADD_TEST_EMAIL | ADD_TEST_PASSWORD |
-| Test User 02 | ADD_TEST_EMAIL | ADD_TEST_PASSWORD |
+| Role      | Email                 | Password      |
+| --------- | --------------------- | ------------- |
+| Demo User | `demo@civicpulse.com` | `Demo@123456` |
 
-**Note:** Replace these placeholders with working demo accounts before submission. Never publish personal accounts, production credentials, or real secrets in this section.
+### Quick Evaluation Steps
 
-If Google authentication is enabled for the deployed application, the examiner can also test the Google sign-in option.
+1. **Public Discovery:** Open `/events` to test searching by keyword, filtering by event type, and sorting by date.
+2. **Authentication:** Log in on `/login` using `demo@civicpulse.com` / `Demo@123456` (or register a new account on `/register`).
+3. **Host an Event:** Navigate to `/create-event`, check the live preview card, and publish a future event.
+4. **Join & Leave:** Open any upcoming event on `/events/[id]`, click **Join Event**, verify it appears on `/joined-events`, and test leaving it.
+5. **Manage & Ownership:** Open `/manage-events` to edit or delete your created event and confirm clean removal.
+6. **Profile & Theme:** Update your display name on `/profile` and toggle between the light (`civic`) and dark (`civicdark`) themes.
 
 ---
 
 ## 👨‍💻 Team Members
 
-This project was developed collaboratively as part of our university Software Engineering Lab course.
+Developed collaboratively for the **Software Engineering Laboratory (`06133230`)** course at **Eastern University**.
 
-| No. | Name           | Student ID | Responsibilities                  |
-| --- | -------------- | ---------- | --------------------------------- |
-| 01  | Shawon Gazi    | 241400031  | Identity / Access & Platform      |
-| 02  | Shobnom Shanaz | 241400036  | Events / Management               |
-|  |
-| 03  | Al-Sharif      | 241400037  | Participation / Dashboard & Admin |
-
-### Team Collaboration
-
-We used Git and GitHub for collaborative development and version control.
-
-Our development workflow includes:
-
-- Separate client and server repositories.
-- Feature-based development branches.
-- Collaborative code contributions.
-- Pull requests and code reviews.
-- Regular commits to track development progress.
-- Integration and testing before final submission.
+| No. | Name           | Student ID | Proposal Responsibility Area     | GitHub                                             |
+| --- | -------------- | ---------- | -------------------------------- | -------------------------------------------------- |
+| 01  | Shawon Gazi    | 241400031  | Identity, Access & Platform      | [@gazishawon999](https://github.com/gazishawon999) |
+| 02  | Shobnom Shanaz | 241400036  | Events Management                | [@shobnomshanaz](https://github.com/shobnomshanaz) |
+| 03  | Md. Al-Sharif  | 241400037  | Participation, Dashboard & Admin | [@SharifZX](https://github.com/SharifZX)           |
 
 ---
 
 ## 🔮 Future Improvements
 
-Potential improvements for future versions include:
+Planned enhancements identified from the project proposal and codebase review:
 
-- Advanced studio search and filtering.
-- Real-time availability calendar.
-- Online payment gateway integration.
-- Booking reminders and email notifications.
-- Enhanced review and rating system.
-- Advanced host analytics.
-- Improved booking and cancellation policies.
-- More detailed studio recommendation features.
+- **Administrator Role & Moderation:** Role-based access control (RBAC) for hiding/restoring events and viewing platform-wide moderation summaries.
+- **Pagination & Participant Capacity:** Server-side page/offset pagination and optional `maxParticipants` limits with full-event handling.
+- **Personal Dashboard & Volunteer Roster:** Hosted vs. joined summary statistics and an organizer view of registered participants.
+- **Automated Testing & CI/CD:** Jest + Supertest API test suite, `eslint-config-next` lint script, and GitHub Actions pipelines.
+- **Direct Image Uploads:** Cloud storage integration (e.g., Cloudinary/S3) instead of external image URLs.
+- **Security & Privacy Hardening:** Rate limiting, Helmet security headers, explicit JWT issuer/audience checks, email verification, password reset, and omitting raw `creatorEmail` from public responses.
+- **Atomic Counters & Notifications:** Transactional participant counter updates, email reminders, functional newsletter backend, map integration, and Bangla/English localization.
 
 ---
 
 ## 🙏 Acknowledgements
 
-We would like to express our gratitude to our course instructor for providing the project requirements, guidance, and opportunity to develop this application.
-
-We also acknowledge the developers and communities behind the open-source technologies and tools used throughout this project.
+- **Nishat Tasnim Shithy**, Lecturer, Department of CSE, Eastern University — for the course guidance, project requirements, and evaluation framework.
+- The open-source communities behind **Next.js**, **React**, **Tailwind CSS**, **DaisyUI**, **Better Auth**, **Express.js**, **MongoDB**, **jose**, **react-hot-toast**, **react-icons**, and **SweetAlert2**.
+- **picsum.photos** for placeholder thumbnails used in the seed script.
 
 ---
 
 ## 📄 License
 
-This project was developed for academic purposes as part of a university Software Engineering Lab assignment.
-
-All rights reserved by the project contributors unless otherwise stated.
+This project was developed for academic purposes as part of the Software Engineering Laboratory course at Eastern University. All rights reserved by the project contributors unless otherwise specified.
 
 ---
 
-**Made with ❤️ by the StudioSpace Team**
-
-_Discover Spaces. Book Studios. Create Without Limits._
+<p align="center">
+  <strong>Made with ❤️ by the Civic Pulse Team</strong><br />
+  <em>Discover Events. Empower Communities. Act Together.</em>
+</p>
