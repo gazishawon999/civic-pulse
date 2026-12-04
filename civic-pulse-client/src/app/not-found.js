@@ -2,32 +2,69 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <section className="container-x relative flex min-h-[75vh] items-center justify-center overflow-hidden py-20">
-      {/* Subtle Ambient Background Glow */}
+    <section className="container-x relative flex min-h-[80vh] items-center justify-center overflow-hidden py-16 sm:py-24">
+      {/* Subtle Background Grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl sm:h-96 sm:w-96"
+        className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:44px_44px] opacity-[0.03] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_60%,transparent_100%)]"
       />
 
-      <div className="relative mx-auto w-full max-w-lg rounded-3xl border border-base-content/10 bg-base-100/70 p-8 text-center shadow-xl backdrop-blur-md sm:p-12">
+      {/* Dual Ambient Glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-72 w-72 -translate-x-2/3 -translate-y-1/2 rounded-full bg-primary/20 blur-3xl sm:h-96 sm:w-96"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-64 w-64 -translate-x-1/4 -translate-y-1/3 rounded-full bg-secondary/15 blur-3xl sm:h-80 sm:w-80"
+      />
+
+      {/* Main Glass Card */}
+      <div className="relative mx-auto w-full max-w-xl overflow-hidden rounded-3xl border border-base-content/10 bg-base-100/75 p-8 text-center shadow-2xl backdrop-blur-xl sm:p-12">
+        {/* Top Accent Highlight Line */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent"
+        />
+
         {/* Status Pill Badge */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-primary">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
-          Error 404
+        <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+          </span>
+          Signal Lost · 404
         </div>
 
-        {/* Gradient 404 Display */}
-        <h1 className="mt-6 bg-gradient-to-br from-primary via-primary/80 to-secondary bg-clip-text text-8xl font-black tracking-tighter text-transparent sm:text-9xl">
-          404
-        </h1>
+        {/* 404 Display with Pulse Line Accent */}
+        <div className="relative mt-6 flex flex-col items-center justify-center">
+          <h1 className="select-none bg-gradient-to-b from-base-content via-base-content/90 to-base-content/40 bg-clip-text text-8xl font-black leading-none tracking-tighter text-transparent sm:text-9xl">
+            404
+          </h1>
+          {/* Subtle Civic Pulse Wave SVG */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 200 28"
+            fill="none"
+            className="mt-2 h-6 w-44 text-primary/80"
+          >
+            <path
+              d="M2 14 H66 L76 4 L88 24 L98 10 L104 14 H198"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
 
         {/* Heading & Description */}
-        <h2 className="mt-4 text-2xl font-bold tracking-tight text-base-content sm:text-3xl">
-          Page not found
+        <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-base-content sm:text-3xl">
+          We couldn&apos;t find that page
         </h2>
-        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-base-content/70 sm:text-base">
-          Sorry, we couldn&apos;t find the page you&apos;re looking for. The
-          link may be broken or the page may have been moved.
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-base-content/70 sm:text-base">
+          The page you&apos;re looking for may have been moved, deleted, or the
+          link might be broken. Let&apos;s get you back on track.
         </p>
 
         {/* Action Buttons */}
@@ -54,11 +91,30 @@ export default function NotFound() {
           </Link>
 
           <Link
-            href="/contact"
-            className="inline-flex w-full items-center justify-center rounded-lg border border-base-content/15 px-5 py-2.5 text-sm font-medium text-base-content/80 transition hover:bg-base-content/5 hover:text-base-content sm:w-auto"
+            href="/events"
+            className="btn btn-outline w-full border-base-content/15 font-semibold text-base-content/80 hover:border-primary/40 hover:bg-primary/10 hover:text-primary sm:w-auto"
           >
-            Report an Issue
+            Explore Events
           </Link>
+        </div>
+
+        {/* Quick Links Footer */}
+        <div className="mt-8 border-t border-base-content/10 pt-5 text-xs text-base-content/50">
+          Looking for something specific? Try{" "}
+          <Link
+            href="/events"
+            className="font-medium text-primary hover:underline"
+          >
+            Upcoming Events
+          </Link>{" "}
+          or{" "}
+          <Link
+            href="/login"
+            className="font-medium text-primary hover:underline"
+          >
+            Sign in
+          </Link>
+          .
         </div>
       </div>
     </section>

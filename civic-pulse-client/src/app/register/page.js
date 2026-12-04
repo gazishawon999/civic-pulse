@@ -27,33 +27,39 @@ export default function RegisterPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const trimmedPhoto = form.photoURL.trim();
+
     const found = {
       name: form.name.trim().length < 2 ? "Please enter your name" : "",
       email: validateEmail(form.email),
-      photoURL: isValidUrl(form.photoURL.trim())
-        ? ""
-        : "Please enter a valid photo URL",
+      photoURL:
+        trimmedPhoto && !isValidUrl(trimmedPhoto)
+          ? "Please enter a valid photo URL"
+          : "",
       password: validatePassword(form.password),
     };
+
     setErrors(found);
     const firstError = Object.values(found).find(Boolean);
     if (firstError) {
       toast.error(firstError);
       return;
     }
+
     setLoading(true);
     const { error } = await authClient.signUp.email({
       name: form.name.trim(),
       email: form.email.trim(),
       password: form.password,
-      image: form.photoURL.trim(),
+      image: trimmedPhoto || undefined,
     });
     setLoading(false);
+
     if (error) {
       toast.error(error.message || "Registration failed. Please try again.");
       return;
     }
-    toast.success("Account created! Welcome to Shomaj Setu.");
+    toast.success("Account created! Welcome to Civic Pulse.");
     router.replace("/");
   };
 
@@ -97,12 +103,12 @@ export default function RegisterPage() {
                 className={cls("email")}
               />
             </Field>
-            <Field label="Photo URL" error={errors.photoURL}>
+            <Field label="Photo URL (Optional)" error={errors.photoURL}>
               <input
                 name="photoURL"
                 value={form.photoURL}
                 onChange={change}
-                placeholder="https://..."
+                placeholder="https://... (optional)"
                 className={cls("photoURL")}
               />
             </Field>
