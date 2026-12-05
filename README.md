@@ -58,12 +58,20 @@ Anyone can publicly browse, search, and filter upcoming events, while registered
 
 ## 🎯 Project Overview
 
-Community and social-service initiatives are often announced across scattered social media groups and informal channels, making it hard for volunteers to discover local drives or track what they have joined, and difficult for organizers to manage listings securely.
+### Problem Statement
 
-**Civic Pulse** solves this with a decoupled full-stack platform:
+Community and social-service initiatives are often announced across disconnected social media groups and informal channels. As a result:
 
-- **Public Discovery:** Visitors can search by title or location, filter by event type, and sort upcoming events by date without an account.
-- **Identity-Aware Hosting:** Registered users can create, edit, and delete their own events with live form previews and strict server-side validation.
+- Volunteers struggle to discover upcoming local events or track the ones they have joined.
+- Organizers lack a centralized tool to publish, update, and manage their event listings.
+- Public event platforms require identity-aware ownership controls so only legitimate creators can edit or delete their events.
+
+### Solution
+
+Civic Pulse addresses these challenges with a decoupled full-stack architecture:
+
+- **Public Discovery:** Visitors can search by title or location, filter by event type, and sort upcoming events by date without logging in.
+- **Identity-Aware Hosting:** Authenticated users can create, update, and delete their own events with live form previews and strict server-side validation.
 - **Reliable Participation:** Volunteers can join or leave upcoming events with database-level duplicate-join protection and live participant counts.
 
 ### 🌍 Supported Event Types
@@ -314,7 +322,7 @@ NEXT_PUBLIC_API_URL=http://localhost:5000
 
 # MongoDB Connection (used by Better Auth adapter)
 MONGODB_URI=your_mongodb_connection_string
-MONGODB_DB=civic_pulse
+MONGODB_DB=civic_pulse_db
 
 # Better Auth Configuration
 BETTER_AUTH_URL=http://localhost:3000
@@ -331,17 +339,9 @@ GOOGLE_CLIENT_SECRET=your_google_client_secret
 # Server Port (defaults to 5000)
 PORT=5000
 
-# Express JWT Configuration
-JWT_SECRET=your_strong_jwt_secret
-JWT_ISSUER=studiospace-api
-JWT_AUDIENCE=studiospace-client
-
-# Image Upload
-IMGBB_API_KEY=your_imgbb_api_key
-
 # MongoDB Connection (must match client MONGODB_DB)
 MONGODB_URI=your_mongodb_connection_string
-DB_NAME=civic_pulse
+MONGODB_DB=civic_pulse_db
 
 # Allowed Client Origin (used for CORS and JWKS endpoint)
 CLIENT_URL=http://localhost:3000
