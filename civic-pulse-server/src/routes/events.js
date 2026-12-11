@@ -45,6 +45,14 @@ function validateEvent(body = {}) {
 
 const badId = (res) => res.status(404).json({ message: "Event not found" });
 
+function parsePagination(query = {}) {
+  const pageRaw = parseInt(query.page, 10);
+  const limitRaw = parseInt(query.limit, 10);
+  const page = Number.isFinite(pageRaw) && pageRaw > 0 ? pageRaw : 1;
+  const limit = Number.isFinite(limitRaw) && limitRaw > 0 ? Math.min(limitRaw, 50) : 10;
+  return { page, limit, skip: (page - 1) * limit };
+}
+
 // Public: upcoming events only (supports ?limit=6&search=&type=&sort=asc|desc)
 router.get("/", async (req, res, next) => {
   try {
@@ -77,6 +85,78 @@ router.get("/mine", verifyJWT, async (req, res, next) => {
       .sort({ eventDate: 1 })
       .toArray();
     res.json(events);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Private: participants for an event (owner only)
+router.get("/:id/participants", verifyJWT, async (req, res, next) => {
+  try {
+    if (!ObjectId.isValid(req.params.id)) return badId(res);
+
+    const _id = new ObjectId(req.params.id);
+    const event = await req.db.collection("events").findOne(
+      { _id },
+      { projection: { title: 1, eventDate: 1, location: 1, creatorEmail: 1, participants: 1 } }
+    );
+    if (!event) return badId(res);
+    if (event.creatorEmail !== req.user.email) {
+      return res.status(403).json({ message: "You can only view participants for your own events" });
+    }
+
+    const { page, limit } = parsePagination(req.query);
+    const search = String(req.query.search ?? "").trim();
+
+    const filter = { eventId: _id };
+    if (search) {
+      const rx = new RegExp(escapeRegExp(search), "i");
+      filter.$or = [{ userName: rx }, { userEmail: rx }];
+    }
+
+    const joins = req.db.collection("joins");
+    const total = await joins.countDocuments(filter);
+    const totalPages = Math.max(1, Math.ceil(total / limit));
+    const safePage = Math.min(page, totalPages);
+    const skip = (safePage - 1) * limit;
+
+    const participants = total === 0
+      ? []
+      : await joins
+          .find(filter, {
+            projection: { userName: 1, userEmail: 1, userImage: 1, joinedAt: 1, eventId: 1 },
+          })
+          .sort({ joinedAt: -1 })
+          .skip(skip)
+          .limit(limit)
+          .toArray();
+
+    res.json({
+      event: {
+        _id: event._id,
+        title: event.title,
+        eventDate: event.eventDate,
+        location: event.location,
+        // `total` reflects actual join records (source of truth for this list).
+        participantCount: total,
+      },
+      participants: participants.map((p) => ({
+        _id: p._id,
+        name: p.userName || "Unknown participant",
+        email: p.userEmail,
+        image: p.userImage || "",
+        joinedAt: p.joinedAt,
+        status: "joined",
+      })),
+      pagination: {
+        total,
+        page: safePage,
+        limit,
+        totalPages,
+        hasPrevPage: safePage > 1,
+        hasNextPage: safePage < totalPages,
+      },
+    });
   } catch (err) {
     next(err);
   }
