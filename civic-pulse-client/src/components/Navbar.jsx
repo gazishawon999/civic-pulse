@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import { FaBars, FaCirclePlus, FaListCheck, FaCalendarCheck, FaRegUser, FaRightFromBracket } from "react-icons/fa6";
+import { FaBars, FaCirclePlus, FaListCheck, FaCalendarCheck, FaRegUser, FaRightFromBracket, FaUsers } from "react-icons/fa6";
 import { authClient } from "@/lib/auth-client";
 import Logo from "./Logo";
 import Avatar from "./Avatar";
@@ -17,6 +17,7 @@ const links = [
 const privateLinks = [
   { href: "/create-event", label: "Create Event", icon: FaCirclePlus },
   { href: "/manage-events", label: "Manage Events", icon: FaListCheck },
+  { href: "/participant-list", label: "Participant List", icon: FaUsers },
   { href: "/joined-events", label: "Joined Events", icon: FaCalendarCheck },
   { href: "/profile", label: "My Profile", icon: FaRegUser },
 ];
