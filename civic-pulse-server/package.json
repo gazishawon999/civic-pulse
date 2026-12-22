@@ -1,7 +1,7 @@
 {
-  "name": "shomaj-setu-server",
+  "name": "civic-pulse-server",
   "version": "1.0.0",
-  "description": "Express + MongoDB API for the Shomaj Setu social development events platform",
+  "description": "Express + MongoDB API for the Civic Pulse social development events platform",
   "main": "src/index.js",
   "type": "module",
   "scripts": {

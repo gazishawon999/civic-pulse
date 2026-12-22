@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import { FaBars, FaCirclePlus, FaListCheck, FaCalendarCheck, FaRegUser, FaRightFromBracket } from "react-icons/fa6";
+import { FaBars, FaCirclePlus, FaListCheck, FaCalendarCheck, FaRegUser, FaRightFromBracket, FaUsers } from "react-icons/fa6";
 import { authClient } from "@/lib/auth-client";
 import Logo from "./Logo";
 import Avatar from "./Avatar";
@@ -17,6 +17,7 @@ const links = [
 const privateLinks = [
   { href: "/create-event", label: "Create Event", icon: FaCirclePlus },
   { href: "/manage-events", label: "Manage Events", icon: FaListCheck },
+  { href: "/participant-list", label: "Participant List", icon: FaUsers },
   { href: "/joined-events", label: "Joined Events", icon: FaCalendarCheck },
   { href: "/profile", label: "My Profile", icon: FaRegUser },
 ];
@@ -40,9 +41,12 @@ export default function Navbar() {
     });
   };
 
+  const isActive = (href) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
   const linkClass = (href) =>
     `rounded-full px-4 py-2 text-sm font-semibold transition ${
-      pathname === href ? "bg-primary/15 text-primary" : "hover:bg-base-200"
+      isActive(href) ? "bg-primary/15 text-primary" : "hover:bg-base-200"
     }`;
 
   return (
@@ -99,7 +103,7 @@ export default function Navbar() {
                   <li className="menu-title truncate">{user.email}</li>
                   {privateLinks.map(({ href, label, icon: Icon }) => (
                     <li key={href}>
-                      <Link href={href} onClick={closeMenu} className={pathname === href ? "menu-active" : ""}>
+                      <Link href={href} onClick={closeMenu} className={isActive(href) ? "menu-active" : ""}>
                         <Icon /> {label}
                       </Link>
                     </li>
