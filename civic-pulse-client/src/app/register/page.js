@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
-import { validateEmail, validatePassword, isValidUrl } from "@/lib/validators";
+import { normalizeEmail, validateEmail, validatePassword, isValidUrl } from "@/lib/validators";
 import { Field, PasswordInput } from "@/components/Field";
 import SocialLogin from "@/components/SocialLogin";
 
@@ -28,10 +28,11 @@ export default function RegisterPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const trimmedPhoto = form.photoURL.trim();
+    const normalizedEmailValue = normalizeEmail(form.email);
 
     const found = {
       name: form.name.trim().length < 2 ? "Please enter your name" : "",
-      email: validateEmail(form.email),
+      email: validateEmail(normalizedEmailValue),
       photoURL:
         trimmedPhoto && !isValidUrl(trimmedPhoto)
           ? "Please enter a valid photo URL"
@@ -49,14 +50,19 @@ export default function RegisterPage() {
     setLoading(true);
     const { error } = await authClient.signUp.email({
       name: form.name.trim(),
-      email: form.email.trim(),
+      email: normalizedEmailValue,
       password: form.password,
       image: trimmedPhoto || undefined,
     });
     setLoading(false);
 
     if (error) {
-      toast.error(error.message || "Registration failed. Please try again.");
+      const message = error.message || "Registration failed. Please try again.";
+      const lower = message.toLowerCase();
+      if (lower.includes("email")) {
+        setErrors((prev) => ({ ...prev, email: message }));
+      }
+      toast.error(message);
       return;
     }
     toast.success("Account created! Welcome to Civic Pulse.");
@@ -97,7 +103,14 @@ export default function RegisterPage() {
                 name="email"
                 type="email"
                 value={form.email}
-                onChange={change}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  setForm((f) => ({ ...f, email: value }));
+                  setErrors((er) => ({ ...er, email: "" }));
+                }}
+                onBlur={() => {
+                  setForm((f) => (f.email === f.email.trim() ? f : { ...f, email: f.email.trim() }));
+                }}
                 placeholder="you@example.com"
                 autoComplete="email"
                 className={cls("email")}

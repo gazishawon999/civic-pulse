@@ -6,9 +6,14 @@ let dbPromise;
 export function getDb() {
   if (!dbPromise) {
     dbPromise = (async () => {
+      const dbName = process.env.MONGODB_DB;
+      if (!dbName) {
+        throw new Error("MONGODB_DB is not configured");
+      }
+
       const client = new MongoClient(process.env.MONGODB_URI);
       await client.connect();
-      const db = client.db(process.env.DB_NAME);
+      const db = client.db(dbName);
       await db.collection("joins").createIndex({ eventId: 1, userEmail: 1 }, { unique: true });
       await db.collection("events").createIndex({ eventDate: 1 });
       await db.collection("events").createIndex({ creatorEmail: 1 });

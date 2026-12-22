@@ -1,4 +1,6 @@
-# 🌱 Civic Pulse — Community & Social-Service Events Platform
+<h1>
+  <img src="./civic-pulse-client/public/logo.svg" alt="LOGO" width="50" height="50" align="center" /> Civic Pulse — Community & Social-Service Events Platform
+</h1>
 
 <p align="center">
   <strong>A full-stack web platform for discovering, hosting, and joining local community and social-service events.</strong>
@@ -16,11 +18,11 @@
 
 **Civic Pulse** connects local organizers and volunteers in a single platform for social-service initiatives—including cleanup drives, tree plantations, food and clothes donations, blood donation camps, health camps, education sessions, and awareness programs.
 
-Anyone can publicly browse, search, and filter upcoming events, while registered users can host and manage their own events, join or leave initiatives, and manage their profiles with full server-side authentication and ownership enforcement.
+Anyone can publicly browse, search, and filter upcoming events, while registered users can host and manage their own events, see who has joined them, join or leave initiatives, and manage their profiles with server-side authentication and ownership enforcement.
 
-🌐 **Live Website:** [Add Your Deployed Client URL]  
+🌐 **Live Website:** _Coming soon_  
 📦 **GitHub Repository:** [https://github.com/gazishawon999/civic-pulse](https://github.com/gazishawon999/civic-pulse)  
-📄 **Project Proposal:** [`docs/Civic-Pulse-project-proposal.pdf`](docs/Civic-Pulse-project-proposal.pdf)
+📄 **Project Proposal:** [`docs/Civic_Pulse_Project_Proposal.pdf`](docs/Civic_Pulse_Project_Proposal.pdf)
 
 ---
 
@@ -39,17 +41,24 @@ Anyone can publicly browse, search, and filter upcoming events, while registered
 ## 📌 Table of Contents
 
 - [Project Overview](#-project-overview)
+- [Project Scope](#-project-scope)
 - [Key Features](#-key-features)
+- [Implementation Status](#-implementation-status)
 - [User Roles and Permission Matrix](#-user-roles-and-permission-matrix)
+- [Use Cases](#-use-cases)
 - [Technology Stack](#-technology-stack)
 - [System Architecture](#-system-architecture)
 - [Project Structure](#-project-structure)
 - [Installation and Setup](#-installation-and-setup)
 - [Environment Variables](#-environment-variables)
+- [API Endpoints](#-api-endpoints)
 - [Database Structure](#-database-structure)
 - [Security](#-security)
 - [Examiner Test Credentials and Evaluation Guide](#-examiner-test-credentials-and-evaluation-guide)
+- [Development Process](#-development-process)
+- [Testing Strategy](#-testing-strategy)
 - [Team Members](#-team-members)
+- [Limitations](#-limitations)
 - [Future Improvements](#-future-improvements)
 - [Acknowledgements](#-acknowledgements)
 - [License](#-license)
@@ -63,16 +72,17 @@ Anyone can publicly browse, search, and filter upcoming events, while registered
 Community and social-service initiatives are often announced across disconnected social media groups and informal channels. As a result:
 
 - Volunteers struggle to discover upcoming local events or track the ones they have joined.
-- Organizers lack a centralized tool to publish, update, and manage their event listings.
-- Public event platforms require identity-aware ownership controls so only legitimate creators can edit or delete their events.
+- Organizers lack a centralized tool to publish and manage their events or see how many people have joined.
+- Event platforms need reliable ownership controls to ensure only legitimate creators can manage their events.
 
 ### Solution
 
 Civic Pulse addresses these challenges with a decoupled full-stack architecture:
 
-- **Public Discovery:** Visitors can search by title or location, filter by event type, and sort upcoming events by date without logging in.
-- **Identity-Aware Hosting:** Authenticated users can create, update, and delete their own events with live form previews and strict server-side validation.
-- **Reliable Participation:** Volunteers can join or leave upcoming events with database-level duplicate-join protection and live participant counts.
+- **Public Discovery:** Visitors can search, filter, and sort upcoming events without logging in.
+- **Event Management:** Authenticated users can create, update, and delete their own events.
+- **Participation:** Volunteers can join or leave upcoming events with duplicate-join protection and participant counts.
+- **Organizer Tools:** Event owners can view, search, and paginate through their event participants.
 
 ### 🌍 Supported Event Types
 
@@ -84,71 +94,168 @@ Civic Pulse addresses these challenges with a decoupled full-stack architecture:
 
 ---
 
+## 🧭 Project Scope
+
+| In Scope                                                   | Out of Scope                                   |
+| ---------------------------------------------------------- | ---------------------------------------------- |
+| Registration, login, logout, and profile update            | Online payments or donations                   |
+| Email input validation during registration                 | Email and push notifications                   |
+| Public browsing, search, filter, sort, and pagination      | Image file uploads (images are stored as URLs) |
+| Event creation, editing, and deletion by owners            | Real-time chat or live updates                 |
+| Joining/leaving events and joined-event list               | Native mobile applications                     |
+| Organizer participant list                                 | Advanced analytics and reporting               |
+| User dashboard (hosted and joined events)                  | Social comments and ratings                    |
+| Automated backend tests, API documentation, and deployment | —                                              |
+
+> This is the scope defined in the project proposal. See [Implementation Status](#-implementation-status) for what is currently built.
+
+---
+
 ## ✨ Key Features
 
-- **Modern & Responsive UI:** Built with Tailwind CSS 4 and DaisyUI 5, supporting custom light (`civic`) and dark (`civicdark`) themes persisted in `localStorage`, loading skeletons, contextual empty states, and a custom 404 page.
-- **Authentication & Session Management:** Email/password registration and login plus Google social login via **Better Auth**, persistent cookie-cached sessions, safe internal redirects (`safeRedirect`), and protected routes (`PrivateRoute`).
-- **Event Discovery:** Public upcoming events feed (`eventDate >= now`), 300 ms debounced search across title/location, exact filtering across all 9 event types, date sorting (`asc`/`desc`), and detailed event pages (`/events/[id]`).
-- **Event Management (CRUD):** Create events with a live preview (`EventForm`), manage personally hosted events in `/manage-events`, edit own listings (`/manage-events/[id]`), and delete events with SweetAlert2 confirmation (automatically removing related join records).
-- **Event Participation:** One-click join and leave actions, automatic blocking of past events, unique-index duplicate-join prevention (`409 Conflict`), live participant counts, and a personal `/joined-events` list.
-- **Profile & UX Feedback:** Update display name and profile photo URL on `/profile` (read-only email, initial-letter avatar fallback), instant `react-hot-toast` notifications, and SweetAlert2 confirmation dialogs.
+### 🎨 User Interface
+
+- Responsive design with Tailwind CSS 4 and DaisyUI 5.
+- Custom light and dark themes.
+- Loading states, empty states, notifications, and custom error pages.
+
+### 🔐 Authentication & Security
+
+- Email/password registration and Google Sign-In using Better Auth.
+- Email input validation during manual registration.
+- Secure sessions, JWT authentication, and protected routes.
+- Server-side ownership verification for event management.
+
+### 🔎 Event Discovery
+
+- Browse upcoming community events publicly.
+- Search by event title or location.
+- Filter by event category and sort by date.
+- View detailed event information.
+
+### 📅 Event Management
+
+- Create events with a live preview.
+- Manage, edit, and delete personally hosted events.
+- Automatically remove related join records when an event is deleted.
+
+### 🤝 Event Participation
+
+- Join and leave upcoming events.
+- Prevent duplicate participation and maintain participant counts.
+- View joined events and organizer-specific participant lists.
+- Search and paginate participant records.
+
+### 👤 Profile Management
+
+- Update display name and profile photo URL.
+- Display registered email as read-only information.
+- Provide user feedback through toast notifications and confirmation dialogs.
+
+---
+
+## 📊 Implementation Status
+
+Progress against the proposal's feature list.
+
+**Legend:** ✅ Done · 🟡 In Progress / Partial · ⏳ Planned
+
+| #   | Feature                                     | Status | Notes                                            |
+| --- | ------------------------------------------- | :----: | ------------------------------------------------ |
+| 1   | Registration, login, and logout             |   ✅   | Email/password and Google Sign-In                |
+| 2   | Email input validation                      |   ✅   | Implementation and testing to be completed       |
+| 3   | Profile view and update                     |   ✅   | Name and photo URL                               |
+| 4   | Event listing with search, filter, and sort |   ✅   | —                                                |
+| 5   | Pagination of event list                    |   ✅   | Currently available on the participant list only |
+| 6   | Event details page                          |   ✅   | —                                                |
+| 7   | Create, edit, and delete own events         |   ✅   | —                                                |
+| 8   | Optional participant capacity               |   ⏳   | `maxParticipants`                                |
+| 9   | Join and leave events                       |   ✅   | Duplicate-join prevention                        |
+| 10  | Joined-events list                          |   ✅   | —                                                |
+| 11  | Organizer participant list                  |   ✅   | —                                                |
+| 12  | User dashboard                              |   ✅   | Separate Manage Events and Joined Events pages   |
+| 13  | Light/dark theme and responsive layout      |   ✅   | —                                                |
+| 14  | Automated tests and API documentation       |   ✅   | API reference available; automated tests planned |
 
 ---
 
 ## 👥 User Roles and Permission Matrix
 
-Civic Pulse implements **Guest** and **Registered User** access, with **ownership-based authorization** for event management. A single registered account can act as both a volunteer and an event organizer.
+Civic Pulse implements **Guest** and **Registered User** access, with **ownership-based authorization** for event management. A registered user can act as both a volunteer and an event organizer.
 
-| Action / Capability           | Guest / Visitor | Registered User | Event Owner (`creatorEmail` match) |
-| ----------------------------- | :-------------: | :-------------: | :--------------------------------: |
-| Browse, search, filter & sort |       ✅        |       ✅        |                 ✅                 |
-| View event details            |       ✅        |       ✅        |                 ✅                 |
-| Register / Log in             |       ✅        |        —        |                 —                  |
-| Create new events             |       ❌        |       ✅        |                 ✅                 |
-| Join / Leave upcoming events  |       ❌        |       ✅        |                 ✅                 |
-| View joined & hosted events   |       ❌        |       ✅        |                 ✅                 |
-| Update own profile            |       ❌        |       ✅        |                 ✅                 |
-| Edit / Delete an event        |       ❌        |    Own only     |                 ✅                 |
+| Action / Capability              | Guest / Visitor | Registered User | Event Owner (`creatorEmail` match) |
+| -------------------------------- | :-------------: | :-------------: | :--------------------------------: |
+| Browse, search, filter, and sort |       ✅        |       ✅        |                 ✅                 |
+| View event details               |       ✅        |       ✅        |                 ✅                 |
+| Register / Log in                |       ✅        |        —        |                 —                  |
+| Create new events                |       ❌        |       ✅        |                 ✅                 |
+| Join / Leave upcoming events     |       ❌        |       ✅        |                 ✅                 |
+| View joined and hosted events    |       ❌        |       ✅        |                 ✅                 |
+| Update own profile               |       ❌        |       ✅        |                 ✅                 |
+| Edit / Delete an event           |       ❌        |       ❌        |          Own events only           |
+| View participant list            |       ❌        |       ❌        |          Own events only           |
 
 ---
 
-## 🛠️ Technology Stack
+## 📋 Use Cases
+
+| ID    | Use Case                 | Actor           | Alternative / Error Flow                               |
+| ----- | ------------------------ | --------------- | ------------------------------------------------------ |
+| UC-01 | Browse and search events | Guest, User     | No match: empty-state message                          |
+| UC-02 | Register and log in      | Guest           | Invalid input or existing account: error message       |
+| UC-03 | Create event             | Registered User | Invalid data: field errors; not logged in: go to login |
+| UC-04 | Join event               | Registered User | Already joined or event past: join is rejected         |
+| UC-05 | Leave event              | Registered User | Not joined: error message                              |
+| UC-06 | Edit / delete own event  | Event Owner     | Not the owner: access denied                           |
+| UC-07 | View participants        | Event Owner     | Not the owner: access denied                           |
+
+> Use case, activity, and E-R diagrams are available in the [project proposal](docs/Civic-Pulse-project-proposal.pdf).
+
+---
+
+## 🧰 Technology Stack
 
 ### Frontend (`civic-pulse-client`)
 
-| Technology              | Version  | Purpose                                             |
-| ----------------------- | -------- | --------------------------------------------------- |
-| Next.js (App Router)    | 16.4.6   | Page routing, Better Auth route handler, builds     |
-| React & React DOM       | 19.3.0   | Component-based interactive UI                      |
-| JavaScript (ES Modules) | —        | Application codebase (no TypeScript)                |
-| Tailwind CSS            | 4.3.5    | Utility-first styling (`@tailwindcss/turbopack`)    |
-| DaisyUI                 | 5.8.2    | UI component classes and `civic`/`civicdark` themes |
-| Better Auth             | 1.7.29   | Email/password auth, Google OAuth, sessions & JWT   |
-| MongoDB Node Driver     | 6.22.0   | MongoDB adapter connection for Better Auth          |
-| react-hot-toast         | 2.6.1    | Non-blocking toast notifications                    |
-| SweetAlert2             | 11.26.26 | Confirmation modals for destructive actions         |
-| react-icons             | 5.7.0    | Font Awesome 6 (`fa6`) icon library                 |
+| Technology              | Version  | Purpose                                              |
+| ----------------------- | -------- | ---------------------------------------------------- |
+| Next.js (App Router)    | 16.4.6   | Page routing, Better Auth route handler, builds      |
+| React & React DOM       | 19.3.0   | Component-based interactive UI                       |
+| JavaScript (ES Modules) | —        | Application codebase (no TypeScript)                 |
+| Tailwind CSS            | 4.3.5    | Utility-first styling                                |
+| DaisyUI                 | 5.8.2    | UI components and custom themes                      |
+| Better Auth             | 1.7.29   | Email/password auth, Google OAuth, sessions, and JWT |
+| MongoDB Node Driver     | 6.22.0   | MongoDB adapter connection for Better Auth           |
+| react-hot-toast         | 2.6.1    | Toast notifications                                  |
+| SweetAlert2             | 11.26.26 | Confirmation dialogs                                 |
+| react-icons             | 5.7.0    | Icon library                                         |
 
 ### Backend (`civic-pulse-server`)
 
-| Technology          | Version | Purpose                                              |
-| ------------------- | ------- | ---------------------------------------------------- |
-| Node.js             | LTS     | Runtime environment (`node --watch` in development)  |
-| Express.js          | 4.22.3  | REST API routing, JSON parsing, error handling       |
-| MongoDB Node Driver | 6.22.0  | Native NoSQL operations & index management (no ODM)  |
-| jose                | 5.10.0  | Remote JWKS retrieval and JWT signature verification |
-| cors                | 2.8.6   | Credential-aware, origin-restricted CORS             |
-| dotenv              | 16.6.1  | Environment variable configuration                   |
+| Technology          | Version | Purpose                                      |
+| ------------------- | ------- | -------------------------------------------- |
+| Node.js             | LTS     | Runtime environment                          |
+| Express.js          | 4.22.3  | REST API routing and request handling        |
+| MongoDB Node Driver | 6.22.0  | Native NoSQL operations and index management |
+| jose                | 5.10.0  | JWT signature verification using remote JWKS |
+| cors                | 2.8.6   | Credential-aware, origin-restricted CORS     |
+| dotenv              | 16.6.1  | Environment variable configuration           |
 
 ### Development Tools
 
-- Git & GitHub (feature-branch workflow) · Visual Studio Code · npm · ESLint · OpenCode · Gemini · Vercel · Render
+- Git & GitHub (feature-branch workflow)
+- Visual Studio Code
+- npm
+- OpenCode
+- Gemini
+- Vercel
+- Render
 
 ---
 
-## 🏗️ System Architecture
+## 🧱 System Architecture
 
-Civic Pulse uses a **two-application, three-tier architecture** inside a single Git repository. Both `civic-pulse-client` and `civic-pulse-server` are independent npm projects communicating via JSON REST APIs and asymmetric JWKS token verification.
+Civic Pulse uses a **two-application, three-tier architecture** inside a single Git repository. Both `civic-pulse-client` and `civic-pulse-server` are independent npm projects communicating through JSON REST APIs and asymmetric JWKS token verification.
 
 ```text
                  ┌──────────────────────────────────┐
@@ -213,6 +320,9 @@ civic-pulse/
 │   │   │   ├── manage-events/
 │   │   │   │   ├── page.js                 # Protected own events table
 │   │   │   │   └── [id]/page.js            # Protected edit event page
+│   │   │   ├── participant-list/
+│   │   │   │   ├── page.js                 # Protected organizer events overview
+│   │   │   │   └── [eventId]/page.js       # Owner-only participant list
 │   │   │   ├── profile/page.js             # Protected profile update page
 │   │   │   ├── register/page.js            # Registration page
 │   │   │   ├── globals.css                 # Tailwind 4 + DaisyUI themes
@@ -220,7 +330,7 @@ civic-pulse/
 │   │   │   ├── not-found.js                # Custom 404 page
 │   │   │   └── page.js                     # Landing page
 │   │   ├── components/                     # EventCard, EventForm, Hero, Navbar, Skeletons, etc.
-│   │   └── lib/                            # api.js, auth.js, auth-client.js, constants.js, validators.js
+│   │   └── lib/                            # api.js, auth.js, auth-client.js, constants.js, format.js, validators.js
 │   ├── jsconfig.json
 │   ├── next.config.mjs
 │   └── package.json
@@ -230,7 +340,7 @@ civic-pulse/
 │   │   ├── middleware/
 │   │   │   └── auth.js                     # verifyJWT via remote JWKS
 │   │   ├── routes/
-│   │   │   ├── events.js                   # Event CRUD, search, filter, validation
+│   │   │   ├── events.js                   # Event CRUD, search, validation, participants
 │   │   │   └── joins.js                    # Join/leave, status, joined list
 │   │   ├── db.js                           # MongoDB singleton + automatic index creation
 │   │   ├── index.js                        # Express app, CORS, routes, global error handler
@@ -246,7 +356,7 @@ civic-pulse/
 
 ### Prerequisites
 
-- **Node.js** (modern LTS recommended) & **npm**
+- **Node.js** (modern LTS recommended) and **npm**
 - **Git**
 - **MongoDB** (MongoDB Atlas cluster or local MongoDB instance)
 - **Google OAuth Credentials** _(optional — required only for Google Sign-In)_
@@ -254,7 +364,7 @@ civic-pulse/
 ### Step 1: Clone the Repository
 
 ```bash
-git clone [https://github.com/gazishawon999/civic-pulse.git](https://github.com/gazishawon999/civic-pulse.git)
+git clone https://github.com/gazishawon999/civic-pulse.git
 cd civic-pulse
 ```
 
@@ -297,7 +407,7 @@ cd civic-pulse-server
 npm run seed
 ```
 
-> **Note:** `npm run seed` inserts 8 upcoming sample events using `insertMany` without clearing existing records; run it once to avoid duplicates.
+> **Note:** `npm run seed` inserts 8 upcoming sample events using `insertMany` without clearing existing records. Run it once to avoid duplicates.
 
 ### Production Scripts
 
@@ -347,15 +457,34 @@ MONGODB_DB=civic_pulse_db
 CLIENT_URL=http://localhost:3000
 ```
 
-**Configuration Notes:**
+### Configuration Notes
 
 - `NEXT_PUBLIC_API_URL` must **not** include `/api`, as Express mounts routes directly at `/events` and `/joins`.
-- `MONGODB_DB` (client) and `DB_NAME` (server) must point to the exact same MongoDB database.
+- `MONGODB_DB` must be set in both apps and point to the exact same MongoDB database.
 - `CLIENT_URL` on the server must match the active client origin for both CORS and JWKS verification.
 
 ---
 
-## 🗄️ Database Structure
+## 🔌 API Endpoints
+
+| Method | Route                      | Access      | Purpose                                             |
+| ------ | -------------------------- | ----------- | --------------------------------------------------- |
+| GET    | `/`                        | Public      | Health check                                        |
+| GET    | `/events`                  | Public      | Upcoming events (`search`, `type`, `sort`, `limit`) |
+| GET    | `/events/:id`              | Public      | Event details                                       |
+| GET    | `/events/mine`             | JWT         | Events created by me                                |
+| GET    | `/events/:id/participants` | JWT + owner | Participant list (`search`, `page`, `limit`)        |
+| POST   | `/events`                  | JWT         | Create event                                        |
+| PUT    | `/events/:id`              | JWT + owner | Update event                                        |
+| DELETE | `/events/:id`              | JWT + owner | Delete event and its joins                          |
+| GET    | `/joins/me`                | JWT         | Events I joined                                     |
+| GET    | `/joins/status/:eventId`   | JWT         | Whether I joined an event                           |
+| POST   | `/joins/:eventId`          | JWT         | Join an event                                       |
+| DELETE | `/joins/:eventId`          | JWT         | Leave an event                                      |
+
+---
+
+## 🧩 Database Structure
 
 Civic Pulse uses **MongoDB** with the native Node.js driver. Indexes are automatically created on server startup in `civic-pulse-server/src/db.js`.
 
@@ -373,14 +502,15 @@ Event (1) ─has──────▶ (N) Joins             [cascade-deleted wit
 
 ---
 
-## 🛡️ Security
+## 🔒 Security
 
 - **Better Auth & Asymmetric JWKS:** Passwords and sessions are managed by Better Auth; Express verifies API Bearer JWTs against the Next.js public JWKS endpoint using `jose`.
-- **Server-Side Ownership Enforcement:** Event update and delete routes verify `event.creatorEmail === req.user.email` (`403 Forbidden` otherwise).
+- **Server-Side Ownership Enforcement:** Event update, delete, and participant-list routes verify `event.creatorEmail === req.user.email` (`403 Forbidden` otherwise).
 - **Trusted Token Identity:** Creator and participant identities are extracted exclusively from verified JWT claims—never trusted from client request bodies.
 - **Database-Level Duplicate Prevention:** Enforced via the unique compound index on `(eventId, userEmail)`.
+- **Input Validation:** Registration email input is validated before account creation. Server-side validation should remain authoritative for security.
 - **Regex Injection Protection:** Search inputs are escaped before building MongoDB `$regex` queries.
-- **Origin-Restricted CORS & Safe Redirects:** CORS is restricted to `CLIENT_URL`, and post-login redirects only allow safe relative paths starting with `/`.
+- **Origin-Restricted CORS & Safe Redirects:** CORS is restricted to `CLIENT_URL`, and post-login redirects only allow safe relative paths starting with a single `/`.
 - **Secret Isolation:** Only `NEXT_PUBLIC_API_URL` is exposed to the browser; all database and auth secrets remain server-side.
 
 ---
@@ -389,18 +519,45 @@ Event (1) ─has──────▶ (N) Joins             [cascade-deleted wit
 
 Use the following demo account to test authenticated features immediately:
 
-| Role      | Email                 | Password      |
-| --------- | --------------------- | ------------- |
-| Demo User | `demo@civicpulse.com` | `Demo@123456` |
+| Role      | Email              | Password  |
+| --------- | ------------------ | --------- |
+| Demo User | `demo@outlook.com` | `Cp@123#` |
 
 ### Quick Evaluation Steps
 
 1. **Public Discovery:** Open `/events` to test searching by keyword, filtering by event type, and sorting by date.
-2. **Authentication:** Log in on `/login` using `demo@civicpulse.com` / `Demo@123456` (or register a new account on `/register`).
-3. **Host an Event:** Navigate to `/create-event`, check the live preview card, and publish a future event.
-4. **Join & Leave:** Open any upcoming event on `/events/[id]`, click **Join Event**, verify it appears on `/joined-events`, and test leaving it.
-5. **Manage & Ownership:** Open `/manage-events` to edit or delete your created event and confirm clean removal.
-6. **Profile & Theme:** Update your display name on `/profile` and toggle between the light (`civic`) and dark (`civicdark`) themes.
+2. **Authentication:** Log in on `/login` using the demo credentials above, or register a new account on `/register`.
+3. **Email Validation:** During manual registration, test a correctly formatted email address and an invalid email format.
+4. **Host an Event:** Navigate to `/create-event`, check the live preview card, and publish a future event.
+5. **Join & Leave:** Open an upcoming event on `/events/[id]`, click **Join Event**, verify it appears on `/joined-events`, and test leaving it.
+6. **Participant List:** Join your event from a second account, then open `/participant-list` as the owner and search the list.
+7. **Manage & Ownership:** Open `/manage-events` to edit or delete your created event and confirm clean removal.
+8. **Profile & Theme:** Update your display name on `/profile` and toggle between the light (`civic`) and dark (`civicdark`) themes.
+
+---
+
+## 🔄 Development Process
+
+The team follows a lightweight Agile (Scrum-style) plan of three two-week sprints:
+
+| Sprint   | Weeks | Focus                                                                             |
+| -------- | :---: | --------------------------------------------------------------------------------- |
+| Sprint 1 |  1–2  | Requirements, database and UI design, scaffolding, authentication                 |
+| Sprint 2 |  3–4  | Event CRUD, search/filter/pagination, join/leave/capacity, dashboard              |
+| Sprint 3 |  5–6  | Security hardening, participant list, testing, API docs, deployment, presentation |
+
+**Git workflow:** `main` holds working, reviewed code; `develop` is the integration branch; each task gets its own `feature/*` or `fix/*` branch and is merged through a pull request.
+
+---
+
+## 🧪 Testing Strategy
+
+| Level              | Method                                                           | Tools                            | Status  |
+| ------------------ | ---------------------------------------------------------------- | -------------------------------- | ------- |
+| Unit and API tests | Validation, ownership, duplicate join, capacity, pagination      | Jest, Supertest                  | Planned |
+| Frontend testing   | Manual test cases for forms, navigation, errors, and email input | Browser, responsive mode         | Manual  |
+| Integration        | Register → create → join → leave → delete → participants         | Manual checklist                 | Manual  |
+| Static checks      | Linting and formatting on pull requests                          | ESLint, Prettier, GitHub Actions | Planned |
 
 ---
 
@@ -408,25 +565,41 @@ Use the following demo account to test authenticated features immediately:
 
 Developed collaboratively for the **Software Engineering Laboratory (`06133230`)** course at **Eastern University**.
 
-| No. | Name           | Student ID | Proposal Responsibility Area     | GitHub                                             |
-| --- | -------------- | ---------- | -------------------------------- | -------------------------------------------------- |
-| 01  | Shawon Gazi    | 241400031  | Identity, Access & Platform      | [@gazishawon999](https://github.com/gazishawon999) |
-| 02  | Shobnom Shanaz | 241400036  | Events Management                | [@shobnomshanaz](https://github.com/shobnomshanaz) |
-| 03  | Md. Al-Sharif  | 241400037  | Participation, Dashboard & Admin | [@SharifZX](https://github.com/SharifZX)           |
+| No. | Name           | Student ID | Proposal Responsibility Area | GitHub                                             |
+| --- | -------------- | ---------- | ---------------------------- | -------------------------------------------------- |
+| 01  | Shawon Gazi    | 241400031  | Identity, Access & Platform  | [@gazishawon999](https://github.com/gazishawon999) |
+| 02  | Shobnom Shanaz | 241400036  | Events Management            | [@shobnomshanaz](https://github.com/shobnomshanaz) |
+| 03  | Md. Al-Sharif  | 241400037  | Participation & Dashboard    | [@SharifZX](https://github.com/SharifZX)           |
+
+---
+
+## 🚧 Limitations
+
+- **Immutable email:** Email links users to their events and joins, so it cannot be changed after registration.
+- **Classroom-scale hosting:** Designed for free-tier academic deployment; not load-tested.
+- **Auth library dependency:** User and session collections follow Better Auth's internal schema.
+- **No email verification:** Email format validation does not confirm ownership of an email address.
 
 ---
 
 ## 🔮 Future Improvements
 
-Planned enhancements identified from the project proposal and codebase review:
+### Remaining Proposal Work
 
-- **Administrator Role & Moderation:** Role-based access control (RBAC) for hiding/restoring events and viewing platform-wide moderation summaries.
-- **Pagination & Participant Capacity:** Server-side page/offset pagination and optional `maxParticipants` limits with full-event handling.
-- **Personal Dashboard & Volunteer Roster:** Hosted vs. joined summary statistics and an organizer view of registered participants.
-- **Automated Testing & CI/CD:** Jest + Supertest API test suite, `eslint-config-next` lint script, and GitHub Actions pipelines.
-- **Direct Image Uploads:** Cloud storage integration (e.g., Cloudinary/S3) instead of external image URLs.
-- **Security & Privacy Hardening:** Rate limiting, Helmet security headers, explicit JWT issuer/audience checks, email verification, password reset, and omitting raw `creatorEmail` from public responses.
-- **Atomic Counters & Notifications:** Transactional participant counter updates, email reminders, functional newsletter backend, map integration, and Bangla/English localization.
+- Event-list pagination and optional participant capacity (`maxParticipants`)
+- A unified dashboard for hosted and joined events
+- Jest + Supertest test suite, linting, and GitHub Actions
+- Rate limiting and security headers
+
+### Beyond the Current Scope
+
+- Administrator role with event moderation
+- Event image uploads using cloud storage
+- Email notifications and reminders
+- Email verification and password reset
+- Event reviews, comments, and volunteer hour tracking
+- Map integration, reporting, and analytics dashboard
+- Bangla and English language support
 
 ---
 

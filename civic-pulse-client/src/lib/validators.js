@@ -1,7 +1,15 @@
+export function normalizeEmail(email) {
+  return String(email ?? "").trim().toLowerCase();
+}
+
 export function validateEmail(email) {
-  if (!email.trim()) return "Email is required";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+  const value = normalizeEmail(email);
+  if (!value) return "Email is required";
+  // Basic format check for manual registration input.
+  if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(value)) {
     return "Enter a valid email address";
+  }
+  if (value.includes("..")) return "Enter a valid email address";
   return "";
 }
 

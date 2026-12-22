@@ -41,9 +41,12 @@ export default function Navbar() {
     });
   };
 
+  const isActive = (href) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
   const linkClass = (href) =>
     `rounded-full px-4 py-2 text-sm font-semibold transition ${
-      pathname === href ? "bg-primary/15 text-primary" : "hover:bg-base-200"
+      isActive(href) ? "bg-primary/15 text-primary" : "hover:bg-base-200"
     }`;
 
   return (
@@ -100,7 +103,7 @@ export default function Navbar() {
                   <li className="menu-title truncate">{user.email}</li>
                   {privateLinks.map(({ href, label, icon: Icon }) => (
                     <li key={href}>
-                      <Link href={href} onClick={closeMenu} className={pathname === href ? "menu-active" : ""}>
+                      <Link href={href} onClick={closeMenu} className={isActive(href) ? "menu-active" : ""}>
                         <Icon /> {label}
                       </Link>
                     </li>

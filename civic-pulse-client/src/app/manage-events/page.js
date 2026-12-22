@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import Swal from "sweetalert2";
-import { FaPenToSquare, FaTrashCan, FaCirclePlus } from "react-icons/fa6";
+import { FaPenToSquare, FaTrashCan, FaCirclePlus, FaUsers } from "react-icons/fa6";
 import { api } from "@/lib/api";
 import { formatDate, isPast } from "@/lib/format";
 import PrivateRoute from "@/components/PrivateRoute";
@@ -78,6 +78,7 @@ function ManageList() {
               <td>{e.participants || 0}</td>
               <td>
                 <div className="flex justify-end gap-2">
+                  <Link href={`/participant-list/${e._id}`} className="btn btn-sm btn-outline rounded-full"><FaUsers /> Participants</Link>
                   <Link href={`/manage-events/${e._id}`} className="btn btn-sm btn-outline btn-primary rounded-full"><FaPenToSquare /> Update</Link>
                   <button onClick={() => handleDelete(e)} className="btn btn-sm btn-outline btn-error rounded-full"><FaTrashCan /> Delete</button>
                 </div>
