@@ -4,10 +4,14 @@ import cors from "cors";
 import { getDb } from "./db.js";
 import eventsRouter from "./routes/events.js";
 import joinsRouter from "./routes/joins.js";
+import uploadsRouter from "./routes/uploads.js";
 
 const app = express();
 
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+// Uploads come first: the router applies its own size-limited JSON parser
+// (base64 images exceed the default limit) and does not need the database.
+app.use("/uploads", uploadsRouter);
 app.use(express.json());
 
 app.get("/", (req, res) => res.json({ ok: true, name: "Civic Pulse API" }));
