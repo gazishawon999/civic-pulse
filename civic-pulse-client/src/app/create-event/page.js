@@ -21,7 +21,7 @@ export default function CreateEventPage() {
       <PageHeader title="Create an Event" subtitle="Tell volunteers what you are planning. Only future dates are allowed." />
       <section className="section-y">
         <div className="container-x">
-          <EventForm onSubmit={handleCreate} submitLabel="Create Event" />
+          <EventForm onSubmit={handleCreate} submitLabel="Create Event" allowImageUpload />
         </div>
       </section>
     </PrivateRoute>
