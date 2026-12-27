@@ -1,10 +1,33 @@
-import { auth } from "@/lib/auth";
-import { toNextJsHandler } from "better-auth/next-js";
+import { getAuthHandlers } from "@/lib/auth";
 import { validateEmailDomainForRegistration, normalizeEmail } from "@/lib/email-domain";
 
-const handlers = toNextJsHandler(auth);
+export const runtime = "nodejs";
 
-export const { GET } = handlers;
+/** Awaits DB-backed auth initialization; returns null if it is unavailable. */
+async function loadHandlers() {
+  try {
+    return await getAuthHandlers();
+  } catch (error) {
+    console.error(
+      "Failed to initialize auth database connection:",
+      error?.name ?? "Error",
+    );
+    return null;
+  }
+}
+
+function authUnavailable() {
+  return Response.json(
+    { message: "Authentication service is temporarily unavailable. Please try again." },
+    { status: 500 },
+  );
+}
+
+export async function GET(request) {
+  const handlers = await loadHandlers();
+  if (!handlers) return authUnavailable();
+  return handlers.GET(request);
+}
 
 export async function POST(request) {
   const url = new URL(request.url);
@@ -32,5 +55,7 @@ export async function POST(request) {
     }
   }
 
+  const handlers = await loadHandlers();
+  if (!handlers) return authUnavailable();
   return handlers.POST(request);
 }
